@@ -1,0 +1,5 @@
+# Google AdSense Authorized Digital Sellers (ads.txt) Template
+# Replace pub-0000000000000000 with your real 16-digit Google AdSense publisher ID
+# ONLY after enabling guide-page ads in site/js/config.js and passing AdSense site review.
+# Example:
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en" data-sw-path="./sw.js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="assets/logo.svg">
+<link rel="stylesheet" href="css/styles.css">
+<script defer src="js/config.js"></script>
+<script defer src="js/common.js"></script>
+<script defer src="js/routes.js"></script>
+<script defer src="js/public-key.js"></script>
+<script defer src="js/license.js"></script>
+<script defer src="js/exif-parser.js"></script>
+<script defer src="js/zip-builder.js"></script>
+<script defer src="js/pdf-builder.js"></script>
+<script defer src="js/demo-samples.js"></script>
+<script defer src="js/app.js"></script>
+<title>Batch E-Commerce Image Resizer & Pure White #FFFFFF Padding | LocalBatch Vault</title>
+<meta name="description" content="Resize product photos in bulk for Amazon (1600x1600 #FFFFFF), Shopify, Etsy, Xiaohongshu & Taobao. Center-pad without stretching, convert JPEG/PNG/WebP and download ZIP 100% locally.">
+<link rel="canonical" href="https://phoenix-path.github.io/">
+<link rel="alternate" hreflang="en" href="https://phoenix-path.github.io/">
+<link rel="alternate" hreflang="zh-Hans" href="https://phoenix-path.github.io/zh-index.html">
+<link rel="alternate" hreflang="x-default" href="https://phoenix-path.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Batch E-Commerce Image Resizer & Pure White #FFFFFF Padding | LocalBatch Vault">
+<meta property="og:description" content="Resize product photos in bulk for Amazon (1600x1600 #FFFFFF), Shopify, Etsy, Xiaohongshu & Taobao. Center-pad without stretching, convert JPEG/PNG/WebP and download ZIP 100% locally.">
+<meta property="og:url" content="https://phoenix-path.github.io/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://phoenix-path.github.io/", "inLanguage": "en", "@graph": [{"@type": "WebApplication", "name": "Batch E-Commerce Image Resizer & Pure White #FFFFFF Padding | LocalBatch Vault", "url": "https://phoenix-path.github.io/", "description": "Resize product photos in bulk for Amazon (1600x1600 #FFFFFF), Shopify, Etsy, Xiaohongshu & Taobao. Center-pad without stretching, convert JPEG/PNG/WebP and download ZIP 100% locally.", "inLanguage": "en", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (100% Client-Side Browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "url": "https://phoenix-path.github.io/", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "How does Center Pad meet Amazon 1600×1600 pure white background rules without stretching?", "acceptedAnswer": {"@type": "Answer", "text": "Center Pad scales your photo proportionally so its longest side fits inside 1600×1600 px and fills remaining margins with exact RGB(255,255,255) (#FFFFFF), activating Amazon hover zoom with zero aspect distortion."}}, {"@type": "Question", "name": "Are my unreleased SKU product photos ever uploaded to any cloud server?", "acceptedAnswer": {"@type": "Answer", "text": "Never. This workspace enforces a strict browser Content-Security-Policy (connect-src 'none'). You can disconnect Wi-Fi after opening the page and batch-export ZIP archives completely offline."}}, {"@type": "Question", "name": "Should I export product images as JPEG, WebP, or PNG?", "acceptedAnswer": {"@type": "Answer", "text": "Use JPEG (88%–92%) for maximum marketplace compatibility such as Amazon Seller Central, WebP (85%–90%) for fast-loading Shopify/DTC storefronts, and PNG when lossless sharp typography is required."}}]}]}</script>
+</head>
+<body>
+<div id="view"><header><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/logo.svg" width="34" height="34" alt=""><span>LocalBatch Vault</span></a>
+  <a class="nav-link" href="guide.html"><svg class="icon i-book" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg> Guide</a>
+  <div class="lang-box">
+    <button type="button" id="langToggle" aria-expanded="false"><svg class="icon i-globe" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20"/></svg> <span>English</span> <svg class="icon i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div id="langMenu" hidden>
+      <a href="index.html" lang="en">English</a>
+      <a href="zh-index.html" lang="zh-Hans">简体中文</a>
+    </div>
+  </div><button type="button" id="btnUnlockPro" class="btn-unlock"><svg class="icon i-spark" aria-hidden="true" viewBox="0 0 24 24"><path d="m10 4 2.2 6.6L19 13l-6.8 2.3L10 22l-2.3-6.7L1 13l6.7-2.4L10 4ZM19 2v6m-3-3h6"/></svg> <span id="proBtnLabel">Unlock Pro</span></button></div></header>
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="privacy-pill"><svg class="icon i-shield" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 3v6q0 7-8 11-8-4-8-11V5l8-3m-3.5 9.5 2.5 2.5 5-5"/></svg> <span>100% Client-Side · 0 Bytes Uploaded · Strict CSP Network Lock</span></div>
+      <h1 data-panel="resize">Batch Product Image Resizer & Pure White Padding</h1><h1 data-panel="clean" hidden>Offline Photo EXIF & GPS Privacy Cleaner</h1><h1 data-panel="pdf" hidden>Combine Expense Receipts into an ISO A4 PDF</h1>
+      <p class="hero-sub" data-panel="resize">Center-pad non-square photos onto exact #FFFFFF marketplace canvases without cropping or distortion. Convert to JPEG, WebP or PNG locally.</p><p class="hero-sub" data-panel="clean" hidden>Audit raw JPEG, PNG and WebP files for GPS coordinates, device serial numbers and embedded text tags. Sanitize via upright Canvas Re-encode or Lossless Byte Strip.</p><p class="hero-sub" data-panel="pdf" hidden>Impose 2, 4 or 6 invoices or travel slips per A4 sheet with a 20 mm stapling margin and crisp vector cut guides — 100% local %PDF-1.4 synthesis.</p>
+    </div>
+    <img class="hero-art" src="assets/hero-vault.svg" width="280" height="116" alt="">
+  </section>
+
+  <nav class="tool-tabs" aria-label="Workspace Tools"><a data-mode="resize" href="index.html" aria-current="page"><svg class="icon i-resize" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5M4 4l6 6m5-6h5v5m0-5-6 6M4 15v5h5m-5 0 6-6m5 6h5v-5m0 5-6-6"/></svg><span>Image Resizer</span></a><a data-mode="clean" href="exif-cleaner.html"><svg class="icon i-shield" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 3v6q0 7-8 11-8-4-8-11V5l8-3m-3.5 9.5 2.5 2.5 5-5"/></svg><span>EXIF Privacy Cleaner</span></a><a data-mode="pdf" href="receipt-a4-pdf.html"><svg class="icon i-pdf" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12q2 0 2-2V8zM14 2v6h6M8 12h8m-8 4h6"/></svg><span>Receipts to A4 PDF</span></a></nav>
+
+  <div class="workspace-grid">
+    <!-- Left Card: Shared Queue, Dropzone, Sample Loader & Batch Output -->
+    <section class="card-panel files-card">
+      <div class="card-head">
+        <h2><svg class="icon i-images" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3h12q2 0 2 2v12q0 2-2 2H8q-2 0-2-2V5q0-2 2-2ZM2 7v12q0 3 3 3h12M6 16l5-5 3 3 3-3 5 5M17 7a1 1 0 1 0 0 .1"/></svg> <span>Image Queue</span> <span id="queueCount">0 / 5</span></h2>
+        <div id="listActions" hidden>
+          <button type="button" id="btnClearAll">Clear all</button>
+          <button type="button" id="btnAddMore"><svg class="icon i-plus" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></svg> Add more</button>
+        </div>
+      </div>
+
+      <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+
+      <div id="dropZone">
+        <img src="assets/folder.svg" width="104" height="84" alt="">
+        <strong>Drop images or receipts here</strong>
+        <p>JPG, PNG or WebP · Max 25 MB & 24 MP per file · Sequential OOM-safe engine</p>
+        <span class="btn-primary"><svg class="icon i-plus" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></svg> Choose Local Images</span>
+      </div>
+
+      <button type="button" id="btnLoadSamples" class="sample-trigger">
+        <span class="sample-thumbs"></span>
+        <span>Try sample images (instant offline demo)</span>
+      </button>
+
+      <div id="fileList" hidden></div>
+      <div id="resultBar" hidden></div>
+      <div id="noticeBox" role="alert" hidden></div>
+      <div id="progressBar" role="status" hidden>
+        <span id="progressText"></span>
+        <button type="button" id="btnCancelTask" class="btn-cancel">Cancel</button>
+      </div>
+    </section>
+
+    <!-- Right Card: Tool-Specific Output Controls -->
+    <section class="card-panel settings-card">
+      <h2><svg class="icon i-sliders" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10M11 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0m6 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0m-6 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg> <span>Output Settings</span></h2>
+
+      <!-- Panel 1: E-Commerce Main Image Resizer & White Background Padding -->
+      <div class="panel-options" data-panel="resize">
+        <div>
+          <label class="ctrl-label" for="presetSelect">Marketplace Size Preset</label>
+          <select id="presetSelect" class="ctrl-select">
+            <option value="1600,1600">Amazon Main · 1600 × 1600 (#FFFFFF)</option>
+            <option value="2048,2048">Shopify / DTC · 2048 × 2048</option>
+            <option value="2700,2025">Etsy Listing 4:3 · 2700 × 2025</option>
+            <option value="1242,1660">Xiaohongshu 3:4 · 1242 × 1660</option>
+            <option value="800,800">Taobao / 1688 · 800 × 800</option>
+            <option value="custom">Custom Size (1–4096 px)</option>
+          </select>
+        </div>
+
+        <div id="customDims" class="dims-row" hidden>
+          <input id="inputWidth" class="ctrl-input" type="number" min="1" max="4096" value="1200" aria-label="Target width">
+          <span>×</span>
+          <input id="inputHeight" class="ctrl-input" type="number" min="1" max="4096" value="1200" aria-label="Target height">
+          <span>px</span>
+        </div>
+
+        <div>
+          <label class="ctrl-label" for="fitModeSelect">Aspect Ratio Fit</label>
+          <select id="fitModeSelect" class="ctrl-select">
+            <option value="contain">Center Pad · No Cropping or Distortion</option>
+            <option value="cover">Center Crop · Fill Entire Frame</option>
+          </select>
+        </div>
+
+        <div>
+          <div class="ctrl-label">Output Format</div>
+          <div class="segment-group" id="formatGroup" role="group" aria-label="Output Format">
+            <button type="button" data-fmt="jpeg" aria-pressed="true">JPEG</button>
+            <button type="button" data-fmt="png" aria-pressed="false">PNG</button>
+            <button type="button" data-fmt="webp" aria-pressed="false">WebP</button>
+          </div>
+        </div>
+
+        <div id="qualityRow">
+          <label class="ctrl-label" for="qualityRange">
+            <span>Compression Quality</span>
+            <output id="qualityOut">90%</output>
+          </label>
+          <input id="qualityRange" type="range" min="15" max="100" value="90">
+        </div>
+
+        <label class="row-line">
+          <span>Padding Color</span>
+          <span class="color-swatch">
+            <input type="color" id="padColorInput" value="#ffffff" aria-label="Padding Color">
+            <span id="padColorHex">#FFFFFF</span>
+          </span>
+        </label>
+
+        <label class="row-line">
+          <span>Batch Watermark <b class="pro-tag">PRO</b></span>
+          <input id="watermarkCheck" type="checkbox" role="switch">
+        </label>
+
+        <div id="watermarkFields" class="sub-box" hidden>
+          <input id="watermarkText" class="ctrl-input" type="text" maxlength="64" value="© Official Store" placeholder="Your brand or store name" aria-label="Watermark text">
+          <select id="watermarkStyle" class="ctrl-select" aria-label="Watermark style">
+            <option value="tiled">30° Diagonal Tiled Protection Grid</option>
+            <option value="corner">Bottom-Right Brand Corner Badge</option>
+          </select>
+          <label class="ctrl-label" for="watermarkOpacity">
+            <span>Watermark Opacity</span>
+            <output id="watermarkOpacityOut">28%</output>
+          </label>
+          <input id="watermarkOpacity" type="range" min="10" max="85" value="28">
+        </div>
+      </div>
+
+      <!-- Panel 2: Photo EXIF / GPS / Serial Privacy Inspector & Dual-Mode Cleaner -->
+      <div class="panel-options" data-panel="clean" hidden>
+        <div class="info-callout">
+          <strong><svg class="icon i-scan" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8V4q0-1 1-1h4m8 0h4q1 0 1 1v4m0 8v4q0 1-1 1h-4m-8 0H4q-1 0-1-1v-4M3 12h18"/></svg> Automatic Binary Metadata Audit</strong>
+          <p>Every queued photo is scanned locally for GPS coordinates, camera serial numbers, EXIF Orientation (1–8), XMP packets and PNG/WebP text chunks.</p>
+        </div>
+
+        <div>
+          <label class="ctrl-label" for="cleanEngineSelect">Sanitization Mode</label>
+          <select id="cleanEngineSelect" class="ctrl-select">
+            <option value="canvas">Deep Canvas Re-encode + Auto Upright Rotation</option>
+            <option value="lossless">Lossless Byte-Stream Strip (No Pixel Re-encoding)</option>
+          </select>
+        </div>
+
+        <div id="cleanFormatRow">
+          <label class="ctrl-label" for="cleanFormatSelect">Output Format (Canvas Mode)</label>
+          <select id="cleanFormatSelect" class="ctrl-select">
+            <option value="keep">Keep Original Format</option>
+            <option value="jpeg">JPEG (.jpg)</option>
+            <option value="png">PNG (.png)</option>
+            <option value="webp">WebP (.webp)</option>
+          </select>
+        </div>
+
+        <div class="check-list">
+          <div class="check-item"><svg class="icon i-check" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg> <span>Strips GPS latitude, longitude & altitude IFDs</span></div>
+          <div class="check-item"><svg class="icon i-check" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg> <span>Strips camera make, model & body/lens serials</span></div>
+          <div class="check-item"><svg class="icon i-check" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg> <span>Strips XMP, IPTC, COM & AI PNG tEXt/iTXt chunks</span></div>
+        </div>
+
+        <p class="hint-note">Outputs are automatically re-audited to verify 0 metadata bytes. Removing metadata does not erase details visible inside the image pixels.</p>
+      </div>
+
+      <!-- Panel 3: Office Expense Receipt A4 Multi-Up Native PDF Composer -->
+      <div class="panel-options" data-panel="pdf" hidden>
+        <div>
+          <div class="ctrl-label">Receipts per ISO A4 Page</div>
+          <div class="segment-group" id="pdfLayoutGroup" role="group" aria-label="Receipts per A4 page">
+            <button type="button" data-up="2" aria-pressed="true">2-Up</button>
+            <button type="button" data-up="4" aria-pressed="false">4-Up</button>
+            <button type="button" data-up="6" aria-pressed="false">6-Up</button>
+          </div>
+        </div>
+
+        <div class="a4-mini-box">
+          <div id="a4LiveSheet"></div>
+          <div>
+            <strong id="a4PageEstimate">ISO A4 · 1 page</strong>
+            <p class="hint-note">210 × 297 mm (595.28 × 841.89 pt) vector placement</p>
+          </div>
+        </div>
+
+        <div>
+          <label class="ctrl-label" for="pdfDpiSelect">Print Clarity</label>
+          <select id="pdfDpiSelect" class="ctrl-select">
+            <option value="150">150 DPI Standard Office Print (Compact)</option>
+            <option value="300">300 DPI Archival Accounting Print (Crisp)</option>
+          </select>
+        </div>
+
+        <label class="row-line">
+          <span>20 mm Left Stapling / Binding Margin</span>
+          <input id="pdfBindingCheck" type="checkbox" role="switch" checked>
+        </label>
+
+        <label class="row-line">
+          <span>Vector Dashed Scissor Cut Lines</span>
+          <input id="pdfCutLinesCheck" type="checkbox" role="switch" checked>
+        </label>
+
+        <p class="hint-note">Use ↑/↓ buttons on queued receipts to adjust print order. Free tier exports single-page A4 PDFs (switch to 4-Up or 6-Up for 3–5 receipts); Pro unlocks multi-page PDFs.</p>
+      </div>
+
+      <button type="button" id="btnRunTask" class="btn-primary btn-run"></button>
+    </section>
+  </div>
+
+  <section class="seo-section" data-panel="resize">
+  <article class="seo-card">
+    <h2>How It Works Locally</h2>
+    <ol><li>Drop up to 5 product images for free (or up to 60 in Pro), or click "Try sample images" for an instant demo.</li><li>Choose Amazon 1600×1600 (#FFFFFF), Shopify 2048×2048, Etsy, Xiaohongshu, Taobao, or enter custom dimensions.</li><li>Select JPEG, WebP, or PNG quality, preview before/after byte savings, and download individual images or a single Store-mode .ZIP.</li></ol>
+  </article>
+  <article class="seo-card">
+    <h2>Boundaries & Anti-Pitfall Notes</h2>
+    <ul><li>White border padding fills unused canvas margins with #FFFFFF; it does not remove colored or cluttered backgrounds inside the original photo.</li><li>Amazon forbids text watermarks on primary MAIN images — keep watermarks off for Amazon main slots and use them only where permitted.</li><li>Sequential OOM guard: supports static JPEG, PNG, and WebP up to 25 MB and 24 MP (10,000 px max edge) per image.</li></ul>
+  </article>
+  <article class="seo-card faq-block">
+    <h2>Frequently Asked Questions · <a href="guide.html">Read Full Guide →</a></h2>
+    <details class="faq-row" open><summary>How does Center Pad meet Amazon 1600×1600 pure white background rules without stretching? <svg class="icon i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p>Center Pad scales your photo proportionally so its longest side fits inside 1600×1600 px and fills remaining margins with exact RGB(255,255,255) (#FFFFFF), activating Amazon hover zoom with zero aspect distortion.</p></details><details class="faq-row"><summary>Are my unreleased SKU product photos ever uploaded to any cloud server? <svg class="icon i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p>Never. This workspace enforces a strict browser Content-Security-Policy (connect-src 'none'). You can disconnect Wi-Fi after opening the page and batch-export ZIP archives completely offline.</p></details><details class="faq-row"><summary>Should I export product images as JPEG, WebP, or PNG? <svg class="icon i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p>Use JPEG (88%–92%) for maximum marketplace compatibility such as Amazon Seller Central, WebP (85%–90%) for fast-loading Shopify/DTC storefronts, and PNG when lossless sharp typography is required.</p></details>
+  </article>
+</section>
+<section class="seo-section" data-panel="clean" hidden>
+  <article class="seo-card">
+    <h2>How It Works Locally</h2>
+    <ol><li>Add photos (or load the built-in GPS & rotated EXIF=6 sample images) to run an instant local binary metadata scan.</li><li>Review detected red/amber privacy pills (GPS coordinates, Camera Make/Model, Serial Number, Orientation tag, XMP or PNG text chunks).</li><li>Choose Deep Canvas Re-encode (auto-fixes EXIF rotation 1–8) or Lossless Byte Strip, then download verified 0-metadata copies.</li></ol>
+  </article>
+  <article class="seo-card">
+    <h2>Boundaries & Anti-Pitfall Notes</h2>
+    <ul><li>Deep Canvas Re-encode normalizes EXIF Orientation (1–8) upright and discards all ancillary blocks, with slight lossy re-encoding on JPEG/WebP.</li><li>Lossless Byte Strip removes APP1–APP15/COM, PNG eXIf/tEXt/iTXt/zTXt/tIME and WebP EXIF/XMP chunks without re-encoding pixels.</li><li>Metadata cleaning never alters visible image pixels (such as street signs, reflections, watermarks, or QR codes) and does not guarantee anonymity.</li></ul>
+  </article>
+  <article class="seo-card faq-block">
+    <h2>Frequently Asked Questions · <a href="guide.html">Read Full Guide →</a></h2>
+    <details class="faq-row" open><summary>What is the difference between Deep Canvas Re-encode and Lossless Byte-Stream Strip? <svg class="icon i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p>Deep Canvas Re-encode decodes pixels upright (applying EXIF Orientation 1–8) onto a fresh canvas so no source metadata chunks survive. Lossless Byte Strip excises JPEG APP1–APP15/COM, PNG eXIf/tEXt/iTXt, and WebP EXIF/XMP segments directly without re-compressing pixels.</p></details><details class="faq-row"><summary>Why did my portrait smartphone photo stay upright after stripping EXIF? <svg class="icon i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p>Phones often save sideways sensor frames with an EXIF Orientation tag (such as Orientation=6). Our Deep Canvas Re-encode engine applies imageOrientation: from-image before encoding so the output pixels are physically upright.</p></details><details class="faq-row"><summary>Can AI Stable Diffusion / ComfyUI PNG generation prompts be stripped offline? <svg class="icon i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p>Yes. Both modes detect and remove PNG tEXt, iTXt, zTXt, eXIf, and tIME chunks where AI generation prompts and workflow JSON are stored, verified by an automatic post-clean re-scan.</p></details>
+  </article>
+</section>
+<section class="seo-section" data-panel="pdf" hidden>
+  <article class="seo-card">
+    <h2>How It Works Locally</h2>
+    <ol><li>Drop receipt images or invoice screenshots (or click "Try sample images" to load 3 demo expense receipts).</li><li>Select 2-Up (wide invoices), 4-Up (ride/hotel slips), or 6-Up (compact POS tickets) and reorder items with the ↑/↓ buttons.</li><li>Toggle the 20 mm left binding margin and vector dashed cut lines, then export a print-ready %PDF-1.4 file.</li></ol>
+  </article>
+  <article class="seo-card">
+    <h2>Boundaries & Anti-Pitfall Notes</h2>
+    <ul><li>Free tier exports single-page A4 PDFs (up to 5 receipts fit on 1 free page using 6-Up, or 4 receipts using 4-Up); multi-page PDFs require Pro.</li><li>Print on A4 paper at "Actual Size / 100%" and verify tiny amounts and tax QR codes remain scannable.</li><li>Output PDFs embed raster receipt images without OCR or digital tax signatures — always keep your original electronic invoice files.</li></ul>
+  </article>
+  <article class="seo-card faq-block">
+    <h2>Frequently Asked Questions · <a href="guide.html">Read Full Guide →</a></h2>
+    <details class="faq-row" open><summary>How can I export 4 or 5 receipts onto a single A4 PDF page for free? <svg class="icon i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p>In the right-hand settings panel, switch "Receipts per ISO A4 Page" from 2-Up to 4-Up (fits up to 4 receipts on 1 page) or 6-Up (fits all 5 free-tier receipts on 1 page), then click Generate Printable A4 PDF.</p></details><details class="faq-row"><summary>Does the PDF generator preserve receipt aspect ratios and leave space for accounting staples? <svg class="icon i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p>Every receipt is scaled proportionally inside its grid cell without stretching. Enabling the 20 mm Left Binding Margin reserves 56.69 pt on the left edge so staples or binder holes never cover invoice numbers.</p></details><details class="faq-row"><summary>Why is client-side PDF generation safer for corporate tax invoices and travel itineraries? <svg class="icon i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p>Electronic invoices and ride itineraries expose company tax IDs, employee names, and exact travel timestamps/addresses. LocalBatch Vault constructs the binary %PDF-1.4 stream directly in browser RAM with connect-src 'none' network isolation.</p></details>
+  </article>
+</section>
+</main>
+
+<!-- Before / After Full-Resolution Image Preview Dialog -->
+<dialog id="previewDialog" aria-labelledby="previewTitle">
+  <button type="button" id="btnClosePreview" class="dialog-close" aria-label="Close"><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  <h2 id="previewTitle">Before & After Comparison</h2>
+  <div class="segment-group" id="compareTabs">
+    <button type="button">Original</button>
+    <button type="button">Processed</button>
+  </div>
+  <img id="previewImg" alt="">
+  <p id="previewMeta"></p>
+</dialog>
+
+<!-- Freemium Offline ECDSA P-256 Pro Unlock Dialog -->
+<dialog id="proDialog" aria-labelledby="proDialogTitle">
+  <button type="button" id="btnClosePro" class="dialog-close" aria-label="Close"><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  <h2 id="proDialogTitle"><svg class="icon i-spark" aria-hidden="true" viewBox="0 0 24 24"><path d="m10 4 2.2 6.6L19 13l-6.8 2.3L10 22l-2.3-6.7L1 13l6.7-2.4L10 4ZM19 2v6m-3-3h6"/></svg> Unlock LocalBatch Vault Pro</h2>
+  <p id="proReason" hidden></p>
+  <p>Free tier includes up to 5 images per batch and single-page A4 PDFs. A one-time Pro lifetime key unlocks up to 60 high-res images per batch, anti-theft tiled/corner watermarks, and multi-page 300 DPI A4 receipt PDFs — verified 100% offline via Web Crypto ECDSA P-256.</p>
+
+  <div id="checkoutLinksWrap" class="checkout-row" hidden>
+    <a id="linkStoreGlobal" class="btn-primary" target="_blank" rel="noopener noreferrer" hidden>Get Pro Key ($19 Lifetime) ↗</a>
+    <a id="linkStoreCn" class="btn-primary" target="_blank" rel="noopener noreferrer" hidden>Get Pro Key (¥29.9) ↗</a>
+  </div>
+
+  <label for="licenseInput">Offline ECDSA P-256 License Key</label>
+  <textarea id="licenseInput" rows="3" placeholder="LBV2.eyJwIjoiTG9jYWxCYXRjaFZhdWx0..." spellcheck="false" autocomplete="off"></textarea>
+  <p id="licenseError" role="alert"></p>
+  <button type="button" id="btnActivateKey" class="btn-primary">Verify Signature & Activate Pro</button>
+  <button type="button" id="btnDeactivateKey" hidden>Remove saved key from this browser</button>
+</dialog>
+
+<footer><div class="wrap footer-inner">
+  <span>© 2026 LocalBatch Vault v2.0 · 100% Client-Side Zero-Upload Suite</span>
+  <a href="guide.html">Guide</a>
+  <a href="privacy.html">Privacy</a>
+  <a href="extensions/snapexporter-privacy.html">SnapExporter Privacy</a>
+  <a href="extensions/aidocflow-privacy.html">AI DocFlow Privacy</a>
+</div></footer></div>
+<template id="alternate"><header><div class="wrap">
+  <a class="brand" href="zh-index.html"><img src="assets/logo.svg" width="34" height="34" alt=""><span>LocalBatch Vault</span></a>
+  <a class="nav-link" href="zh-guide.html"><svg class="icon i-book" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg> 实操指南</a>
+  <div class="lang-box">
+    <button type="button" id="langToggle" aria-expanded="false"><svg class="icon i-globe" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20"/></svg> <span>简体中文</span> <svg class="icon i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div id="langMenu" hidden>
+      <a href="index.html" lang="en">English</a>
+      <a href="zh-index.html" lang="zh-Hans">简体中文</a>
+    </div>
+  </div><button type="button" id="btnUnlockPro" class="btn-unlock"><svg class="icon i-spark" aria-hidden="true" viewBox="0 0 24 24"><path d="m10 4 2.2 6.6L19 13l-6.8 2.3L10 22l-2.3-6.7L1 13l6.7-2.4L10 4ZM19 2v6m-3-3h6"/></svg> <span id="proBtnLabel">解锁 Pro</span></button></div></header>
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="privacy-pill"><svg class="icon i-shield" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 3v6q0 7-8 11-8-4-8-11V5l8-3m-3.5 9.5 2.5 2.5 5-5"/></svg> <span>100% 浏览器纯本地运行 · 0 字节上传 · 内核级 CSP 零联网隔离</span></div>
+      <h1 data-panel="resize">跨境与国内电商主图批量合规补边工坊</h1><h1 data-panel="clean" hidden>照片 GPS 定位与 EXIF 隐私元数据净除工坊</h1><h1 data-panel="pdf" hidden>办公报销电子票据 A4 多合一拼版转 PDF</h1>
+      <p class="hero-sub" data-panel="resize">将非标长方形商品图等比居中补齐为 #FFFFFF 纯白底标准主图，不裁切不拉伸，纯本地极速批量转换 JPEG / WebP / PNG 并打包下载。</p><p class="hero-sub" data-panel="clean" hidden>纯本地检测 JPEG / PNG / WebP 隐藏的 GPS 坐标、设备序列号与软件签名。独创「深度画布重绘自动摆正」与「无损字节流剥离」双模式，导出即自动复检清零。</p><p class="hero-sub" data-panel="pdf" hidden>月底报销告别 Word 手工拖图调边距！支持 2/4/6 张票据自动排入标准 A4 纸，预留 20mm 装订边与矢量虚线裁剪标，敏感财务单据零上传直出原生 PDF。</p>
+    </div>
+    <img class="hero-art" src="assets/hero-vault.svg" width="280" height="116" alt="">
+  </section>
+
+  <nav class="tool-tabs" aria-label="核心工具切换"><a data-mode="resize" href="zh-index.html" aria-current="page"><svg class="icon i-resize" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5M4 4l6 6m5-6h5v5m0-5-6 6M4 15v5h5m-5 0 6-6m5 6h5v-5m0 5-6-6"/></svg><span>电商主图合规</span></a><a data-mode="clean" href="zh-exif-cleaner.html"><svg class="icon i-shield" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 3v6q0 7-8 11-8-4-8-11V5l8-3m-3.5 9.5 2.5 2.5 5-5"/></svg><span>去 EXIF 隐私</span></a><a data-mode="pdf" href="zh-receipt-a4-pdf.html"><svg class="icon i-pdf" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12q2 0 2-2V8zM14 2v6h6M8 12h8m-8 4h6"/></svg><span>报销票据转 A4 PDF</span></a></nav>
+
+  <div class="workspace-grid">
+    <!-- Left Card: Shared Queue, Dropzone, Sample Loader & Batch Output -->
+    <section class="card-panel files-card">
+      <div class="card-head">
+        <h2><svg class="icon i-images" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3h12q2 0 2 2v12q0 2-2 2H8q-2 0-2-2V5q0-2 2-2ZM2 7v12q0 3 3 3h12M6 16l5-5 3 3 3-3 5 5M17 7a1 1 0 1 0 0 .1"/></svg> <span>待处理队列</span> <span id="queueCount">0 / 5</span></h2>
+        <div id="listActions" hidden>
+          <button type="button" id="btnClearAll">清空队列</button>
+          <button type="button" id="btnAddMore"><svg class="icon i-plus" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></svg> 继续添加</button>
+        </div>
+      </div>
+
+      <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+
+      <div id="dropZone">
+        <img src="assets/folder.svg" width="104" height="84" alt="">
+        <strong>拖放商品图、照片或电子票据到这里</strong>
+        <p>支持 JPG / PNG / WebP · 单张上限 25 MB / 2400 万像素 · 串行解码防爆内存</p>
+        <span class="btn-primary"><svg class="icon i-plus" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></svg> 选择本地图片</span>
+      </div>
+
+      <button type="button" id="btnLoadSamples" class="sample-trigger">
+        <span class="sample-thumbs"></span>
+        <span>一键载入示例样图（免找图当场体验）</span>
+      </button>
+
+      <div id="fileList" hidden></div>
+      <div id="resultBar" hidden></div>
+      <div id="noticeBox" role="alert" hidden></div>
+      <div id="progressBar" role="status" hidden>
+        <span id="progressText"></span>
+        <button type="button" id="btnCancelTask" class="btn-cancel">取消</button>
+      </div>
+    </section>
+
+    <!-- Right Card: Tool-Specific Output Controls -->
+    <section class="card-panel settings-card">
+      <h2><svg class="icon i-sliders" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10M11 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0m6 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0m-6 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg> <span>输出参数配置</span></h2>
+
+      <!-- Panel 1: E-Commerce Main Image Resizer & White Background Padding -->
+      <div class="panel-options" data-panel="resize">
+        <div>
+          <label class="ctrl-label" for="presetSelect">电商平台标准尺寸预设</label>
+          <select id="presetSelect" class="ctrl-select">
+            <option value="1600,1600">Amazon 亚马逊主图 · 1600 × 1600 (纯白底)</option>
+            <option value="2048,2048">Shopify / 独立站主图 · 2048 × 2048</option>
+            <option value="2700,2025">Etsy 跨境商品图 4:3 · 2700 × 2025</option>
+            <option value="1242,1660">小红书种草首图 3:4 · 1242 × 1660</option>
+            <option value="800,800">淘宝 / 1688 标准主图 · 800 × 800</option>
+            <option value="custom">自定义宽高尺寸 (1–4096 px)</option>
+          </select>
+        </div>
+
+        <div id="customDims" class="dims-row" hidden>
+          <input id="inputWidth" class="ctrl-input" type="number" min="1" max="4096" value="1200" aria-label="目标宽度">
+          <span>×</span>
+          <input id="inputHeight" class="ctrl-input" type="number" min="1" max="4096" value="1200" aria-label="目标高度">
+          <span>px</span>
+        </div>
+
+        <div>
+          <label class="ctrl-label" for="fitModeSelect">比例适配方式</label>
+          <select id="fitModeSelect" class="ctrl-select">
+            <option value="contain">居中补边 · 不裁切不拉伸变形 (推荐)</option>
+            <option value="cover">居中裁切 · 铺满目标画布</option>
+          </select>
+        </div>
+
+        <div>
+          <div class="ctrl-label">输出图片格式</div>
+          <div class="segment-group" id="formatGroup" role="group" aria-label="输出图片格式">
+            <button type="button" data-fmt="jpeg" aria-pressed="true">JPEG</button>
+            <button type="button" data-fmt="png" aria-pressed="false">PNG</button>
+            <button type="button" data-fmt="webp" aria-pressed="false">WebP</button>
+          </div>
+        </div>
+
+        <div id="qualityRow">
+          <label class="ctrl-label" for="qualityRange">
+            <span>压缩画质</span>
+            <output id="qualityOut">90%</output>
+          </label>
+          <input id="qualityRange" type="range" min="15" max="100" value="90">
+        </div>
+
+        <label class="row-line">
+          <span>补边背景色</span>
+          <span class="color-swatch">
+            <input type="color" id="padColorInput" value="#ffffff" aria-label="补边背景色">
+            <span id="padColorHex">#FFFFFF</span>
+          </span>
+        </label>
+
+        <label class="row-line">
+          <span>防盗文字水印 <b class="pro-tag">PRO</b></span>
+          <input id="watermarkCheck" type="checkbox" role="switch">
+        </label>
+
+        <div id="watermarkFields" class="sub-box" hidden>
+          <input id="watermarkText" class="ctrl-input" type="text" maxlength="64" value="© Official Store" placeholder="输入店铺或品牌防盗文字" aria-label="水印文字">
+          <select id="watermarkStyle" class="ctrl-select" aria-label="水印排版样式">
+            <option value="tiled">全图 30° 斜向防盗平铺</option>
+            <option value="corner">右下角精致品牌角标</option>
+          </select>
+          <label class="ctrl-label" for="watermarkOpacity">
+            <span>水印不透明度</span>
+            <output id="watermarkOpacityOut">28%</output>
+          </label>
+          <input id="watermarkOpacity" type="range" min="10" max="85" value="28">
+        </div>
+      </div>
+
+      <!-- Panel 2: Photo EXIF / GPS / Serial Privacy Inspector & Dual-Mode Cleaner -->
+      <div class="panel-options" data-panel="clean" hidden>
+        <div class="info-callout">
+          <strong><svg class="icon i-scan" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8V4q0-1 1-1h4m8 0h4q1 0 1 1v4m0 8v4q0 1-1 1h-4m-8 0H4q-1 0-1-1v-4M3 12h18"/></svg> 自动二进制隐私扫描</strong>
+          <p>队列中的每张照片均已在本地扫描 GPS 经纬度、机身序列号、EXIF 旋转方向 (1–8)、XMP 与 PNG/WebP 文本块。</p>
+        </div>
+
+        <div>
+          <label class="ctrl-label" for="cleanEngineSelect">元数据清除双引擎</label>
+          <select id="cleanEngineSelect" class="ctrl-select">
+            <option value="canvas">深度画布重绘净除 + EXIF 自动正向旋转 (推荐)</option>
+            <option value="lossless">无损字节块剥离 (不重编码像素 · 秒删元数据块)</option>
+          </select>
+        </div>
+
+        <div id="cleanFormatRow">
+          <label class="ctrl-label" for="cleanFormatSelect">重绘输出格式</label>
+          <select id="cleanFormatSelect" class="ctrl-select">
+            <option value="keep">保持原图格式 (推荐)</option>
+            <option value="jpeg">JPEG (.jpg)</option>
+            <option value="png">PNG (.png)</option>
+            <option value="webp">WebP (.webp)</option>
+          </select>
+        </div>
+
+        <div class="check-list">
+          <div class="check-item"><svg class="icon i-check" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg> <span>彻底清除 GPS 经纬度与海拔定位目录</span></div>
+          <div class="check-item"><svg class="icon i-check" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg> <span>抹除相机型号、机身与镜头序列号</span></div>
+          <div class="check-item"><svg class="icon i-check" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg> <span>剥离 Adobe XMP、IPTC 注释与 AI 提示词文本块</span></div>
+        </div>
+
+        <p class="hint-note">导出结果会经二次独立解析复核确保 0 B 元数据。注意：去元数据不会消除画面像素内可见的门牌、人脸或二维码。</p>
+      </div>
+
+      <!-- Panel 3: Office Expense Receipt A4 Multi-Up Native PDF Composer -->
+      <div class="panel-options" data-panel="pdf" hidden>
+        <div>
+          <div class="ctrl-label">单张 A4 纸拼版张数</div>
+          <div class="segment-group" id="pdfLayoutGroup" role="group" aria-label="每页票据张数">
+            <button type="button" data-up="2" aria-pressed="true">双拼 (2)</button>
+            <button type="button" data-up="4" aria-pressed="false">四拼 (4)</button>
+            <button type="button" data-up="6" aria-pressed="false">六拼 (6)</button>
+          </div>
+        </div>
+
+        <div class="a4-mini-box">
+          <div id="a4LiveSheet"></div>
+          <div>
+            <strong id="a4PageEstimate">ISO A4 · 1 页</strong>
+            <p class="hint-note">标准 A4 点坐标直嵌 JPEG 矢量排版</p>
+          </div>
+        </div>
+
+        <div>
+          <label class="ctrl-label" for="pdfDpiSelect">打印清晰度档位</label>
+          <select id="pdfDpiSelect" class="ctrl-select">
+            <option value="150">150 DPI 标准办公打印 (体积小秒出)</option>
+            <option value="300">300 DPI 财务归档超清打印</option>
+          </select>
+        </div>
+
+        <label class="row-line">
+          <span>预留左侧 20 mm 财务装订线留白</span>
+          <input id="pdfBindingCheck" type="checkbox" role="switch" checked>
+        </label>
+
+        <label class="row-line">
+          <span>绘制矢量裁剪虚线辅助线</span>
+          <input id="pdfCutLinesCheck" type="checkbox" role="switch" checked>
+        </label>
+
+        <p class="hint-note">使用队列右侧 ↑/↓ 调整打印顺序。免费版支持导出单页 A4 PDF（3–5 张票据可切至四拼或六拼免费打一页）；多页 PDF 需解锁 Pro。</p>
+      </div>
+
+      <button type="button" id="btnRunTask" class="btn-primary btn-run"></button>
+    </section>
+  </div>
+
+  <section class="seo-section" data-panel="resize">
+  <article class="seo-card">
+    <h2>纯本地操作步骤</h2>
+    <ol><li>拖入商品原图（免费版单批最多 5 张，Pro 版单批最高 60 张），或点击「一键载入示例样图」当场体验。</li><li>选择 Amazon 1600×1600 纯白底、Shopify 2048×2048、Etsy、小红书、淘宝预设或输入自定义像素宽高。</li><li>按需调整 JPEG / WebP / PNG 压缩画质，点击处理即可对比压缩前后体积并一键打包下载 .ZIP。</li></ol>
+  </article>
+  <article class="seo-card">
+    <h2>技术边界与避坑提醒</h2>
+    <ul><li>白色补边仅对画布四周留白填充 #FFFFFF 纯白，不会自动抠除原图内部的非白色拍摄背景。</li><li>亚马逊主图（MAIN）严禁带文字水印或角标；Pro 防盗平铺水印请仅用于辅图、1688 批发图或允许水印的平台。</li><li>内置内存防爆保护：支持单张 25 MB、2400 万像素（单边 ≤10000 px）以内的静态图片串行解码。</li></ul>
+  </article>
+  <article class="seo-card faq-block">
+    <h2>常见问题解答 (FAQ) · <a href="zh-guide.html">阅读完整图文指南 →</a></h2>
+    <details class="faq-row" open><summary>居中补白模式如何满足亚马逊 1600×1600 纯白底规范且不拉伸商品？ <svg class="icon i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p>居中补白按原图最长边等比缩放至 1600×1600 画布内，两侧或上下空白区域精准填充 RGB(255,255,255) 纯白像素，既满足 ≥1600px 放大镜要求，又保证商品比例零变形。</p></details><details class="faq-row"><summary>未上架的新品主图会被上传到云端服务器吗？如何验证？ <svg class="icon i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p>绝不上传。本工具页强制注入内核级 CSP (connect-src 'none') 阻断一切外发请求。您可在打开网页后直接断开 Wi-Fi，离线状态下所有批量改图与 ZIP 下载依然满速运行。</p></details><details class="faq-row"><summary>电商商品图应该选择导出 JPEG、WebP 还是 PNG？ <svg class="icon i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p>亚马逊等综合平台主图推荐高兼容性的 JPEG (88%–92%)；Shopify 独立站推荐体积更小、加载更快的 WebP (85%–90%)；含精细文字或图标的海报图可选无损 PNG。</p></details>
+  </article>
+</section>
+<section class="seo-section" data-panel="clean" hidden>
+  <article class="seo-card">
+    <h2>纯本地操作步骤</h2>
+    <ol><li>拖入原图（或点击载入自带 GPS 坐标与旋转标签的示例样图），即时在本地内存完成二进制元数据扫描。</li><li>查看每张图片检出的隐私标签（GPS 经纬度、相机型号、机身序列号、EXIF 方向标签、XMP 或 PNG 文本块）。</li><li>按需选择「深度画布重绘（自动修正竖拍旋转）」或「无损字节块剥离」，一键导出经二次复核 0 B 元数据的净图。</li></ol>
+  </article>
+  <article class="seo-card">
+    <h2>技术边界与避坑提醒</h2>
+    <ul><li>深度画布重绘会自动按 EXIF Orientation (1–8) 将竖拍照片正向摆正并彻底重建纯净像素流，JPEG/WebP 会有轻微重编码。</li><li>无损字节块剥离直接在字节层切除元数据段而不重编码像素，实现零画质损耗极速脱敏。</li><li>清除文件元数据不会涂抹画面像素中肉眼可见的门牌、反光、车牌或二维码，分享前仍请目视检查并重命名敏感文件名。</li></ul>
+  </article>
+  <article class="seo-card faq-block">
+    <h2>常见问题解答 (FAQ) · <a href="zh-guide.html">阅读完整图文指南 →</a></h2>
+    <details class="faq-row" open><summary>「深度画布重绘」和「无损字节块剥离」两种模式有什么区别？ <svg class="icon i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p>深度画布重绘会将图像解码并根据 EXIF 旋转标签摆正后重绘到全新画布，彻底粉碎一切已知或未知附加块；无损字节块剥离则直接切除容器中的元数据字节段，完全不重新压缩图像像素。</p></details><details class="faq-row"><summary>为什么手机竖拍照片清除 EXIF 后依然能保持正常正向显示，不会横倒？ <svg class="icon i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p>手机竖拍原图常以横向传感器像素存储并依赖 EXIF Orientation=6 旋转标签显示。本站深度重绘引擎在导出前已自动按方向标签完成物理像素摆正，因此清除 EXIF 后在任何设备打开均不会横倒。</p></details><details class="faq-row"><summary>能否离线清除 AI 绘画 PNG 原图中的提示词与工作流参数？ <svg class="icon i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p>完全支持。两种模式均能检测并剥离存储 AI 提示词（Prompt）与工作流 JSON 的 PNG tEXt、iTXt、zTXt 与 eXIf 数据块，并在导出后自动二次复核确认 0 字节残留。</p></details>
+  </article>
+</section>
+<section class="seo-section" data-panel="pdf" hidden>
+  <article class="seo-card">
+    <h2>纯本地操作步骤</h2>
+    <ol><li>拖入多张电子发票截图、打车行程单或小票照片（或点击载入 3 张仿真报销样票立即体验）。</li><li>按票据尺寸选择双拼（宽幅发票）、四拼（行程单/水单）或六拼（短小票据），可用 ↑/↓ 按钮自由调整先后顺序。</li><li>按需开启左侧 20 mm 财务装订留白与矢量裁剪虚线，一键生成可 1:1 原尺寸打印的原生 %PDF-1.4 文档。</li></ol>
+  </article>
+  <article class="seo-card">
+    <h2>技术边界与避坑提醒</h2>
+    <ul><li>免费版支持导出单页 A4 PDF（3–4 张票据选“四拼”、5 张选“六拼”即可免费打在一页内）；多页连续 PDF 需激活 Pro。</li><li>打印时请在打印机设置中选择 A4 纸张并按「100% 实际大小」试印，确认最小字号金额与核验二维码清晰可扫。</li><li>拼版 PDF 仅作为纸质报销贴票打印附件，不含税务电子签章，请务必按公司财务规定同步留存原始电子发票文件。</li></ul>
+  </article>
+  <article class="seo-card faq-block">
+    <h2>常见问题解答 (FAQ) · <a href="zh-guide.html">阅读完整图文指南 →</a></h2>
+    <details class="faq-row" open><summary>我有 4 到 5 张报销小票，如何免费拼成单页 A4 PDF 导出？ <svg class="icon i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p>只需在右侧参数栏将每页拼版张数从「双拼 (2)」切换为「四拼 (4)」（单页可排 4 张）或「六拼 (6)」（单页可排下免费版上限 5 张），即可直接免费生成单页高清 A4 PDF！</p></details><details class="faq-row"><summary>合成的 A4 PDF 会把长条小票拉变形吗？左侧有没有留财务装订位置？ <svg class="icon i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p>绝不会变形。每张票据均在各自网格内按原始宽高比等比居中缩放；开启「预留左侧 20 mm 财务装订线」后，左侧自动留出标准装订区，防止订书针或打孔遮挡发票代码与金额。</p></details><details class="faq-row"><summary>为什么企业财务与员工报销更应该使用纯浏览器本地 PDF 拼版工具？ <svg class="icon i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p>电子发票与差旅行程单包含企业税号、个人姓名与精确出行轨迹。本工具通过纯前端二进制流直接合成 %PDF-1.4，配合 CSP connect-src 'none' 断网级隔离，彻底杜绝财务敏感数据外泄。</p></details>
+  </article>
+</section>
+</main>
+
+<!-- Before / After Full-Resolution Image Preview Dialog -->
+<dialog id="previewDialog" aria-labelledby="previewTitle">
+  <button type="button" id="btnClosePreview" class="dialog-close" aria-label="关闭"><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  <h2 id="previewTitle">原图与处理结果对比预览</h2>
+  <div class="segment-group" id="compareTabs">
+    <button type="button">原始图片</button>
+    <button type="button">处理结果</button>
+  </div>
+  <img id="previewImg" alt="">
+  <p id="previewMeta"></p>
+</dialog>
+
+<!-- Freemium Offline ECDSA P-256 Pro Unlock Dialog -->
+<dialog id="proDialog" aria-labelledby="proDialogTitle">
+  <button type="button" id="btnClosePro" class="dialog-close" aria-label="关闭"><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  <h2 id="proDialogTitle"><svg class="icon i-spark" aria-hidden="true" viewBox="0 0 24 24"><path d="m10 4 2.2 6.6L19 13l-6.8 2.3L10 22l-2.3-6.7L1 13l6.7-2.4L10 4ZM19 2v6m-3-3h6"/></svg> 解锁 LocalBatch Vault Pro 永久版</h2>
+  <p id="proReason" hidden></p>
+  <p>免费版支持每批最多 5 张图片与单页 A4 PDF 导出。一次买断 Pro 终身激活码即可解锁单批 60 张高清大图、全图斜向防盗水印与多页 300 DPI 财务拼版 PDF（通过 Web Crypto ECDSA P-256 公钥纯离线验签）。</p>
+
+  <div id="checkoutLinksWrap" class="checkout-row" hidden>
+    <a id="linkStoreGlobal" class="btn-primary" target="_blank" rel="noopener noreferrer" hidden>海外购买激活码 ($19) ↗</a>
+    <a id="linkStoreCn" class="btn-primary" target="_blank" rel="noopener noreferrer" hidden>国内自动发卡购买 (¥29.9) ↗</a>
+  </div>
+
+  <label for="licenseInput">输入离线 ECDSA P-256 激活码</label>
+  <textarea id="licenseInput" rows="3" placeholder="LBV2.eyJwIjoiTG9jYWxCYXRjaFZhdWx0..." spellcheck="false" autocomplete="off"></textarea>
+  <p id="licenseError" role="alert"></p>
+  <button type="button" id="btnActivateKey" class="btn-primary">立即公钥验签并解锁 Pro</button>
+  <button type="button" id="btnDeactivateKey" hidden>从此浏览器移除已保存的激活码</button>
+</dialog>
+
+<footer><div class="wrap footer-inner">
+  <span>© 2026 LocalBatch Vault v2.0 · 100% 浏览器纯本地零上传工具矩阵</span>
+  <a href="zh-guide.html">实操指南</a>
+  <a href="zh-privacy.html">隐私政策</a>
+  <a href="extensions/zh-snapexporter-privacy.html">SnapExporter 隐私政策</a>
+  <a href="extensions/zh-aidocflow-privacy.html">AI DocFlow 隐私政策</a>
+</div></footer></template>
+</body>
+</html>

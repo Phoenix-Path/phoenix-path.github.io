@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-sw-path="./sw.js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="assets/logo.svg">
+<link rel="stylesheet" href="css/styles.css">
+<script defer src="js/config.js"></script>
+<script defer src="js/common.js"></script>
+<title>Privacy Policy, Zero-Upload Architecture & Offline License Terms | LocalBatch Vault</title>
+<meta name="description" content="How LocalBatch Vault enforces 100% local browser image/PDF processing via strict CSP, handles offline Service Worker caching, stores ECDSA P-256 licenses, and governs optional guide ads.">
+<link rel="canonical" href="https://phoenix-path.github.io/privacy.html">
+<link rel="alternate" hreflang="en" href="https://phoenix-path.github.io/privacy.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phoenix-path.github.io/zh-privacy.html">
+<link rel="alternate" hreflang="x-default" href="https://phoenix-path.github.io/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Privacy Policy, Zero-Upload Architecture & Offline License Terms | LocalBatch Vault">
+<meta property="og:description" content="How LocalBatch Vault enforces 100% local browser image/PDF processing via strict CSP, handles offline Service Worker caching, stores ECDSA P-256 licenses, and governs optional guide ads.">
+<meta property="og:url" content="https://phoenix-path.github.io/privacy.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Privacy Policy, Zero-Upload Architecture & Offline License Terms | LocalBatch Vault", "headline": "Privacy Policy, Zero-Upload Architecture & Offline License Terms | LocalBatch Vault", "url": "https://phoenix-path.github.io/privacy.html", "description": "How LocalBatch Vault enforces 100% local browser image/PDF processing via strict CSP, handles offline Service Worker caching, stores ECDSA P-256 licenses, and governs optional guide ads.", "inLanguage": "en"}</script>
+</head>
+<body>
+<div id="view"><header><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/logo.svg" width="34" height="34" alt=""><span>LocalBatch Vault</span></a>
+  <a class="nav-link" href="guide.html"><svg class="icon i-book" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg> Guide</a>
+  <div class="lang-box">
+    <button type="button" id="langToggle" aria-expanded="false"><svg class="icon i-globe" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20"/></svg> <span>English</span> <svg class="icon i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div id="langMenu" hidden>
+      <a href="privacy.html" lang="en">English</a>
+      <a href="zh-privacy.html" lang="zh-Hans">简体中文</a>
+    </div>
+  </div><a class="btn-unlock" href="index.html"><svg class="icon i-resize" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5M4 4l6 6m5-6h5v5m0-5-6 6M4 15v5h5m-5 0 6-6m5 6h5v-5m0 5-6-6"/></svg> <span>Open Workspace</span></a></div></header>
+<main class="wrap prose-main">
+  <div class="privacy-pill"><svg class="icon i-lock" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2Z"/></svg> <span>Zero-Upload Architecture · Transparent Data Governance</span></div>
+  <h1>Privacy Policy, Local Storage & License Terms</h1>
+  <p class="prose-lead">Effective Date: March 2026 · Product Suite: LocalBatch Vault v2.0.0 Web Workspace & Companion Browser Extensions.</p>
+
+  <h2>1. Zero-Upload Local Image & PDF Processing</h2>
+  <p>LocalBatch Vault executes all image resizing, white-background padding, EXIF/GPS metadata inspection and stripping, ZIP archiving, and A4 PDF composition strictly inside your local web browser memory using HTML5 Canvas, Web Crypto, and TypedArrays. None of your selected images, filenames, GPS coordinates, outputs, or activation keys are ever transmitted to our servers or any third party.</p>
+  <p>Furthermore, our three workspace processing pages (index.html, exif-cleaner.html, receipt-a4-pdf.html and their Chinese equivalents) enforce a browser-level Content Security Policy with connect-src 'none' and load zero third-party scripts.</p>
+
+  <h2>2. Hosting Access Logs, Offline Cache & Local License Storage</h2>
+  <ul>
+    <li><strong>Static Hosting Logs</strong>: When you load a hosted copy of this website over HTTPS (e.g., via Cloudflare Pages or GitHub Pages), the static hosting provider receives standard HTTP requests containing your IP address and browser User-Agent to deliver static HTML/CSS/JS files.</li>
+    <li><strong>Offline Service Worker Allow-List</strong>: On supported HTTPS origins, sw.js caches an explicit allow-list of static application files (HTML, CSS, JS, SVG) so the tool continues working offline. User-selected files and generated downloads are never written to Service Worker cache.</li>
+    <li><strong>Asymmetric Pro License Key Storage</strong>: When you activate Pro, your ECDSA P-256 signed token is saved in browser localStorage under lbv_pro_license_v2 and verified locally via Web Crypto public key on each launch. Clearing browser site data or clicking "Remove saved key" resets activation — please keep a backup copy of your purchased key.</li>
+  </ul>
+
+  <h2>3. Optional Guide-Page Advertising & Cookie Disclosure</h2>
+  <p>By default, LocalBatch Vault ships with analytics and advertising completely disabled. Processing tool pages never load advertising scripts under any configuration. If the site operator enables Google AdSense on the standalone editorial guide pages (guide.html / zh-guide.html), Google and its certified vendors may use cookies or device identifiers to serve personalized or non-personalized ads based on prior visits.</p>
+  <p>Users can review or opt out of personalized Google advertising at any time via <a href="https://myadcenter.google.com/" rel="noopener noreferrer" target="_blank">Google My Ad Center</a> and read how Google uses information from partner sites at <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer" target="_blank">Google Partner Sites Policy</a>. Operators serving users in the EEA, UK, or Switzerland must deploy a certified CMP consent banner before dispatching the lbv:ads-consent signal.</p>
+
+  <h2>4. Lifetime Buyout License Scope & Merchant Terms</h2>
+  <p>A Pro Lifetime key grants offline access to v2.x Pro batch capabilities (up to 60 images per batch, batch text watermarks, and multi-page A4 receipt PDFs) for personal or internal studio browsers according to the tier purchased. Third-party checkout providers (such as Lemon Squeezy, Gumroad, or Mianbaoduo), when linked by the operator, process payment details under their own respective privacy policies.</p>
+
+  <h2>5. Companion Chrome & Edge Extensions Privacy Hub</h2>
+  <p>We also publish dedicated Chrome Web Store & Microsoft Edge Add-ons compliant zero-upload privacy policies for our companion Manifest V3 browser extensions:</p>
+  <ul>
+    <li><a href="extensions/snapexporter-privacy.html">Table & List SnapExporter Pro — Official Extension Privacy Policy →</a></li>
+    <li><a href="extensions/aidocflow-privacy.html">AI DocFlow Exporter — Official Extension Privacy Policy →</a></li>
+  </ul>
+
+  <p><a href="index.html">← Back to LocalBatch Vault Workspace</a></p>
+</main>
+
+<footer><div class="wrap footer-inner">
+  <span>© 2026 LocalBatch Vault v2.0 · 100% Client-Side Zero-Upload Suite</span>
+  <a href="guide.html">Guide</a>
+  <a href="privacy.html">Privacy</a>
+  <a href="extensions/snapexporter-privacy.html">SnapExporter Privacy</a>
+  <a href="extensions/aidocflow-privacy.html">AI DocFlow Privacy</a>
+</div></footer></div>
+</body>
+</html>

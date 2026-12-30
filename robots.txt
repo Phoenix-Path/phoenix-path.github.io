@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://phoenix-path.github.io/sitemap.xml

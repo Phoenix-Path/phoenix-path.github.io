@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" data-sw-path="./sw.js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="assets/logo.svg">
+<link rel="stylesheet" href="css/styles.css">
+<script defer src="js/config.js"></script>
+<script defer src="js/common.js"></script>
+<script defer src="js/public-key.js"></script>
+<script defer src="js/license.js"></script>
+<script defer src="js/ads.js"></script>
+<title>Practical Guide: Product Image Padding, EXIF Cleaning & A4 Receipt Printing | LocalBatch Vault</title>
+<meta name="description" content="Step-by-step tutorial and pitfall checklist for marketplace 1600x1600 white-padding, Deep Canvas vs Lossless EXIF metadata sanitization, and 1:1 ISO A4 receipt PDF printing.">
+<link rel="canonical" href="https://phoenix-path.github.io/guide.html">
+<link rel="alternate" hreflang="en" href="https://phoenix-path.github.io/guide.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phoenix-path.github.io/zh-guide.html">
+<link rel="alternate" hreflang="x-default" href="https://phoenix-path.github.io/guide.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Practical Guide: Product Image Padding, EXIF Cleaning & A4 Receipt Printing | LocalBatch Vault">
+<meta property="og:description" content="Step-by-step tutorial and pitfall checklist for marketplace 1600x1600 white-padding, Deep Canvas vs Lossless EXIF metadata sanitization, and 1:1 ISO A4 receipt PDF printing.">
+<meta property="og:url" content="https://phoenix-path.github.io/guide.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Practical Guide: Product Image Padding, EXIF Cleaning & A4 Receipt Printing | LocalBatch Vault", "headline": "Practical Guide: Product Image Padding, EXIF Cleaning & A4 Receipt Printing | LocalBatch Vault", "url": "https://phoenix-path.github.io/guide.html", "description": "Step-by-step tutorial and pitfall checklist for marketplace 1600x1600 white-padding, Deep Canvas vs Lossless EXIF metadata sanitization, and 1:1 ISO A4 receipt PDF printing.", "inLanguage": "en"}</script>
+</head>
+<body>
+<div id="view"><header><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/logo.svg" width="34" height="34" alt=""><span>LocalBatch Vault</span></a>
+  <a class="nav-link" href="guide.html"><svg class="icon i-book" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg> Guide</a>
+  <div class="lang-box">
+    <button type="button" id="langToggle" aria-expanded="false"><svg class="icon i-globe" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20"/></svg> <span>English</span> <svg class="icon i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div id="langMenu" hidden>
+      <a href="guide.html" lang="en">English</a>
+      <a href="zh-guide.html" lang="zh-Hans">简体中文</a>
+    </div>
+  </div><a class="btn-unlock" href="index.html"><svg class="icon i-resize" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5M4 4l6 6m5-6h5v5m0-5-6 6M4 15v5h5m-5 0 6-6m5 6h5v-5m0 5-6-6"/></svg> <span>Open Workspace</span></a></div></header>
+<main class="wrap prose-main">
+  <div class="privacy-pill"><svg class="icon i-book" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg> <span>Practical Production Playbook · Zero-Upload Workflows</span></div>
+  <h1>Complete Guide: Marketplace White-Padding, EXIF Sanitization & A4 Receipt Imposition</h1>
+  <p class="prose-lead">This hands-on guide explains exact pixel math, metadata forensics boundaries, and physical A4 printing checks so sellers, accountants, and privacy-conscious teams avoid costly listing rejections or unreadable reimbursement sheets.</p>
+
+  <h2>1. E-Commerce Square Padding Without Stretching or Cropping</h2>
+  <p>When a rectangular product photo (for example, a 1200 × 900 horizontal camera shot or a 720 × 1080 vertical bottle shot) is resized by naive tools into a 1600 × 1600 square, two failure modes commonly occur: either the product is stretched out of proportion, or top/bottom edges of the packaging are cropped off.</p>
+  <p>LocalBatch Vault’s Center Pad mode scales the longest edge proportionally to fit inside the target canvas and fills the remaining letterbox bars with exact RGB(255, 255, 255) (#FFFFFF). For example, a 1200 × 900 photo placed onto an Amazon 1600 × 1600 preset scales cleanly to 1600 × 1200 with 200 px of pure white padding at top and bottom.</p>
+
+  <div class="callout-card warn">
+    <strong>Critical Marketplace Pitfall Warning</strong>
+    <p>1) White border padding does NOT remove an existing gray or wooden backdrop inside your original photo — start from a clean white-sweep photo or transparent PNG cutout. 2) Amazon Seller Central strictly forbids text watermarks or promotional badges on the primary MAIN image; only enable the Pro Watermark feature for secondary gallery images, wholesale catalogs, Taobao/1688, or DTC lookbooks where allowed.</p>
+  </div>
+
+  <table class="policy-table">
+    <thead>
+      <tr>
+        <th>Platform Preset</th>
+        <th>Canvas Dimensions</th>
+        <th>Recommended Format & Quality</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Amazon Seller Central</td>
+        <td>1600 × 1600 px (#FFFFFF)</td>
+        <td>JPEG at 88%–92% (activates hover zoom while staying under 1 MB)</td>
+      </tr>
+      <tr>
+        <td>Shopify / DTC Storefront</td>
+        <td>2048 × 2048 px</td>
+        <td>WebP at 85%–90% (cuts page LCP payload by 30%–55% vs JPEG)</td>
+      </tr>
+      <tr>
+        <td>Etsy Listing Photo</td>
+        <td>2700 × 2025 px (4:3)</td>
+        <td>JPEG at 90% (matches Etsy desktop & app carousel aspect ratio)</td>
+      </tr>
+      <tr>
+        <td>Xiaohongshu / RED Note</td>
+        <td>1242 × 1660 px (3:4)</td>
+        <td>JPEG or PNG (prevents awkward feed auto-cropping)</td>
+      </tr>
+      <tr>
+        <td>Taobao / 1688 Catalog</td>
+        <td>800 × 800 px</td>
+        <td>JPEG at 88% (optional 30° tiled watermark for wholesale distributor packs)</td>
+      </tr>
+    </tbody>
+  </table>
+  <p><a href="index.html">Open the E-Commerce Batch Image Resizer →</a></p>
+
+  <aside class="guide-ad-slot" hidden>Sponsor Advertisement</aside>
+
+  <h2>2. Photo EXIF & GPS Sanitization: Canvas Re-encode vs. Lossless Byte Strip</h2>
+  <p>Smartphones and mirrorless cameras embed hidden binary segments inside JPEG (APP1 EXIF, GPS IFD, Adobe XMP, IPTC, COM), PNG (eXIf, tEXt, iTXt, zTXt), and WebP (EXIF, XMP) containers. Sharing raw files can inadvertently disclose home or warehouse GPS coordinates down to street level, camera body serial numbers (Tag 0xA431), timestamps, or AI generation prompts.</p>
+  <ul>
+    <li><strong>Deep Canvas Re-encode + Auto Upright Rotation (Recommended)</strong>: Decodes pixels while honoring EXIF Orientation tags (1 through 8), renders onto a fresh in-memory canvas, and encodes a brand-new file stream. Every source metadata block and ICC profile is discarded, and sideways portrait camera shots stay upright.</li>
+    <li><strong>Lossless Byte-Stream Strip</strong>: Parses container markers directly in TypedArrays and excises APP1–APP15/COM (JPEG), eXIf/tEXt/iTXt/zTXt/tIME (PNG), and EXIF/XMP (WebP) without touching compressed pixel entropy — ideal for archival photos with normal Orientation = 1 where zero re-compression loss is desired.</li>
+  </ul>
+  <p><strong>Forensic Boundary Reminder</strong>: Stripping file metadata never alters visible pixels. Always inspect reflections, shipping labels, license plates, QR codes, and identifying filenames before publishing sensitive images.</p>
+  <p><a href="exif-cleaner.html">Open the Offline EXIF & GPS Privacy Cleaner →</a></p>
+
+  <h2>3. Printable A4 Receipt Imposition for Accounting & Reimbursement</h2>
+  <p>Pasting ride-hail itineraries, meal slips, and VAT e-invoice screenshots manually into Word every month wastes time and often clips QR codes near the stapler margin. LocalBatch Vault embeds each JPEG receipt directly as a native PDF XObject inside an exact ISO 216 A4 page (210 × 297 mm / 595.28 × 841.89 pt) with razor-sharp vector dashed cut lines.</p>
+  <ol>
+    <li><strong>Match Layout Density to Receipt Shape</strong>: Choose 2-Up (stacked top & bottom) for wide landscape VAT invoices; choose 4-Up (2×2 grid) for taxi itineraries and hotel folios; choose 6-Up (2×3 grid) for compact POS coffee/parking slips. Crop long blank tails off tall mobile screenshots beforehand so text stays large.</li>
+    <li><strong>Verify 100% Scale & 20 mm Binding Margin</strong>: In your browser or Adobe Reader print dialog, select A4 paper and "Actual Size / 100%" (disable "Fit to printable area" if it shifts margins). Confirm the left 20 mm binding margin leaves tax numbers and verification QR codes unobstructed.</li>
+    <li><strong>Archive Original Electronic Files</strong>: Raster PDF imposition sheets are convenient paper attachments for physical reimbursement folders, without OCR text layers or cryptographic tax e-signatures. Always retain original OFD/PDF/XML e-invoices per company accounting policy.</li>
+  </ol>
+  <p><a href="receipt-a4-pdf.html">Open the A4 Receipt PDF Sheet Composer →</a></p>
+
+  <aside class="guide-ad-slot" hidden>Sponsor Advertisement</aside>
+
+  <h2>4. Offline Operation & Memory Safety Limits</h2>
+  <p>To prevent mobile phones and ultrabooks from crashing on large 24-megapixel camera batches, LocalBatch Vault validates binary headers before decoding, processes images sequentially one at a time, and immediately closes temporary ImageBitmaps and zero-sizes offscreen canvases.</p>
+  <ul>
+    <li>Supported formats: Static JPEG, PNG, and WebP up to 25 MB, 24 megapixels, and 10,000 px per side.</li>
+    <li>Batch limits: Free tier processes up to 5 images per batch and single-page A4 PDFs; Pro unlocks up to 60 images per batch (180 MB total input / 120 MB total output ceiling) with instant Cancel support.</li>
+  </ul>
+</main>
+
+<footer><div class="wrap footer-inner">
+  <span>© 2026 LocalBatch Vault v2.0 · 100% Client-Side Zero-Upload Suite</span>
+  <a href="guide.html">Guide</a>
+  <a href="privacy.html">Privacy</a>
+  <a href="extensions/snapexporter-privacy.html">SnapExporter Privacy</a>
+  <a href="extensions/aidocflow-privacy.html">AI DocFlow Privacy</a>
+</div></footer></div>
+</body>
+</html>

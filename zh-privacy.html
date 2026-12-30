@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hans" data-sw-path="./sw.js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="assets/logo.svg">
+<link rel="stylesheet" href="css/styles.css">
+<script defer src="js/config.js"></script>
+<script defer src="js/common.js"></script>
+<title>隐私权政策、零上传纯本地存储机制与买断授权条款 | LocalBatch Vault</title>
+<meta name="description" content="了解 LocalBatch Vault 如何通过严格 CSP 实现 100% 纯本地图片与 PDF 处理、Service Worker 离线静态白名单缓存、ECDSA P-256 激活码本地存储及指南页可选广告规范。">
+<link rel="canonical" href="https://phoenix-path.github.io/zh-privacy.html">
+<link rel="alternate" hreflang="en" href="https://phoenix-path.github.io/privacy.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phoenix-path.github.io/zh-privacy.html">
+<link rel="alternate" hreflang="x-default" href="https://phoenix-path.github.io/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="隐私权政策、零上传纯本地存储机制与买断授权条款 | LocalBatch Vault">
+<meta property="og:description" content="了解 LocalBatch Vault 如何通过严格 CSP 实现 100% 纯本地图片与 PDF 处理、Service Worker 离线静态白名单缓存、ECDSA P-256 激活码本地存储及指南页可选广告规范。">
+<meta property="og:url" content="https://phoenix-path.github.io/zh-privacy.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "隐私权政策、零上传纯本地存储机制与买断授权条款 | LocalBatch Vault", "headline": "隐私权政策、零上传纯本地存储机制与买断授权条款 | LocalBatch Vault", "url": "https://phoenix-path.github.io/zh-privacy.html", "description": "了解 LocalBatch Vault 如何通过严格 CSP 实现 100% 纯本地图片与 PDF 处理、Service Worker 离线静态白名单缓存、ECDSA P-256 激活码本地存储及指南页可选广告规范。", "inLanguage": "zh-Hans"}</script>
+</head>
+<body>
+<div id="view"><header><div class="wrap">
+  <a class="brand" href="zh-index.html"><img src="assets/logo.svg" width="34" height="34" alt=""><span>LocalBatch Vault</span></a>
+  <a class="nav-link" href="zh-guide.html"><svg class="icon i-book" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg> 实操指南</a>
+  <div class="lang-box">
+    <button type="button" id="langToggle" aria-expanded="false"><svg class="icon i-globe" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20"/></svg> <span>简体中文</span> <svg class="icon i-down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div id="langMenu" hidden>
+      <a href="privacy.html" lang="en">English</a>
+      <a href="zh-privacy.html" lang="zh-Hans">简体中文</a>
+    </div>
+  </div><a class="btn-unlock" href="zh-index.html"><svg class="icon i-resize" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5M4 4l6 6m5-6h5v5m0-5-6 6M4 15v5h5m-5 0 6-6m5 6h5v-5m0 5-6-6"/></svg> <span>打开工具工作台</span></a></div></header>
+<main class="wrap prose-main">
+  <div class="privacy-pill"><svg class="icon i-lock" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2Z"/></svg> <span>零上传隐私架构 · 透明数据与服务条款</span></div>
+  <h1>隐私政策、本地存储说明与授权条款</h1>
+  <p class="prose-lead">生效日期：2026 年 3 月 · 适用范围：LocalBatch Vault v2.0.0 纯本地网页工具站及配套浏览器扩展套件。</p>
+
+  <h2>一、100% 本地图片与 PDF 处理（零文件上传）</h2>
+  <p>LocalBatch Vault 的所有图片改尺寸、白底补边、EXIF/GPS 元数据检测与剥离、ZIP 打包及 A4 PDF 拼版运算，均 100% 在您本机浏览器内存中通过 HTML5 Canvas、Web Crypto 与 TypedArray 完成。您的任何图片、文件名、定位信息、导出结果或激活码绝不会上传至任何服务器或第三方。</p>
+  <p>此外，本站三大工具处理页均在浏览器内核层强制启用 connect-src 'none' 内容安全策略（CSP），不加载任何外部统计或广告脚本，从底层阻断一切外发网络连接。</p>
+
+  <h2>二、静态托管访问记录、离线缓存与本地授权存储</h2>
+  <ul>
+    <li><strong>静态托管基础请求</strong>: 当您通过 HTTPS 访问在线托管版本（如 Cloudflare Pages 或 GitHub Pages）时，静态基础设施服务商会收到常规网页请求（含 IP 地址与浏览器头信息）以分发静态页面资源。</li>
+    <li><strong>离线 Service Worker 静态白名单缓存</strong>: 在线访问时，sw.js 仅缓存公开静态程序文件白名单以支持断网离线使用，绝不缓存用户选择的任何私人图片或生成物。</li>
+    <li><strong>非对称签名激活码本地存储</strong>: 激活 Pro 后，您的 ECDSA P-256 签名激活码仅保存在本机浏览器 localStorage 中，每次启动及导出均在本地用公钥复验。清除浏览器站点数据或点击解绑会重置状态，请务必自行备份购买的激活码。</li>
+  </ul>
+
+  <h2>三、指南页可选广告与 Cookie 披露声明</h2>
+  <p>默认出厂版本未开启任何统计或广告请求，且工具处理页在任何配置下均不加载广告脚本。若站点运营者在独立图文指南页（guide.html / zh-guide.html）启用了 Google AdSense 广告，Google 及其合作伙伴可能会使用 Cookie 投放广告。</p>
+  <p>您可随时访问 <a href="https://myadcenter.google.com/" rel="noopener noreferrer" target="_blank">Google My Ad Center</a> 管理个性化广告偏好，或参阅 <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer" target="_blank">Google 合作网站数据使用政策</a>。面向欧洲经济区、英国或瑞士访客启用指南页广告前，运营者须接入合规 CMP 同意管理组件。</p>
+
+  <h2>四、买断制激活码适用范围与条款</h2>
+  <p>Pro 终身买断激活码授权用户在对应个人或团队浏览器上离线使用 v2.x 专业版批量权益（单批 60 张、防盗水印、多页 A4 PDF）。若运营者配置了外部发卡商店（如 Lemon Squeezy、Gumroad 或面包多），支付环节适用对应平台的隐私政策。</p>
+
+  <h2>五、同矩阵浏览器扩展公开隐私政策托管中心</h2>
+  <p>本站同步托管同系列两款纯本地 Manifest V3 浏览器扩展的官方公开隐私政策页（符合 Chrome Web Store 与 Edge Add-ons 审核规范）：</p>
+  <ul>
+    <li><a href="extensions/zh-snapexporter-privacy.html">Table & List SnapExporter Pro（网页表格与卡片智能导出扩展）隐私政策 →</a></li>
+    <li><a href="extensions/zh-aidocflow-privacy.html">AI DocFlow Exporter（跨平台 AI 对话完美排版导出扩展）隐私政策 →</a></li>
+  </ul>
+
+  <p><a href="zh-index.html">← 返回 LocalBatch Vault 工具工作台</a></p>
+</main>
+
+<footer><div class="wrap footer-inner">
+  <span>© 2026 LocalBatch Vault v2.0 · 100% 浏览器纯本地零上传工具矩阵</span>
+  <a href="zh-guide.html">实操指南</a>
+  <a href="zh-privacy.html">隐私政策</a>
+  <a href="extensions/zh-snapexporter-privacy.html">SnapExporter 隐私政策</a>
+  <a href="extensions/zh-aidocflow-privacy.html">AI DocFlow 隐私政策</a>
+</div></footer></div>
+</body>
+</html>
